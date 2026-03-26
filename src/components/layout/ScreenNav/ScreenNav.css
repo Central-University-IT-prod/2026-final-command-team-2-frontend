@@ -1,0 +1,56 @@
+.screen-nav {
+  position: sticky;
+  top: 16px;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+  padding: 14px;
+  border-radius: 20px;
+}
+
+.nav-chip {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 800;
+  color: var(--subtle);
+  transition: 160ms ease;
+}
+
+.nav-chip.active {
+  background: var(--yellow);
+  color: black;
+}
+
+@media (max-width: 640px) {
+  .screen-nav {
+    gap: 6px;
+    padding: 10px;
+    margin: 14px 0;
+    border-radius: 16px;
+  }
+
+  .nav-chip {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .screen-nav {
+    gap: 4px;
+    padding: 8px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-chip {
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}

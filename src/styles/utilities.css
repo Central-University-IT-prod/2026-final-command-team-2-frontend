@@ -1,0 +1,114 @@
+.primary-button,
+.ghost-button,
+.compact-button {
+  border-radius: 18px;
+  font-weight: 800;
+}
+
+.primary-button {
+  padding: 18px 28px;
+  background: var(--yellow);
+  color: var(--text-button);
+}
+
+.ghost-button {
+  padding: 18px 28px;
+  background: var(--surface-input);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.compact-button {
+  padding: 12px 14px;
+}
+
+.badge {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--surface-card);
+  text-align: center;
+}
+
+.badge-dark {
+  background: var(--score-muted);
+  color: var(--panel);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--panel);
+}
+
+.status-pill.success {
+  color: var(--success);
+}
+
+.status-pill.danger {
+  color: var(--danger);
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rule-list {
+  padding-left: 18px;
+  margin: 0;
+  color: var(--subtle);
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+@media (max-width: 640px) {
+  .primary-button,
+  .ghost-button {
+    padding: 14px 20px;
+  }
+
+  .compact-button {
+    padding: 10px 12px;
+  }
+
+  .row-between {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rule-list {
+    font-size: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .primary-button,
+  .ghost-button {
+    padding: 14px 20px;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+
+  .compact-button {
+    padding: 10px 12px;
+  }
+
+  .status-pill {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .row-between {
+    gap: 8px;
+  }
+}

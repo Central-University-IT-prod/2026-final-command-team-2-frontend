@@ -1,0 +1,47 @@
+@import url("../assets/fonts/tinkoff-sans/stylesheet.css");
+
+:root {
+  --font-main: "Tinkoff Sans", "Segoe UI", system-ui, sans-serif;
+
+  --bg: #f6f7f8;
+  --panel: #ffffff;
+  --panel-muted: #f4f5f7;
+  --ink: #2b2d33;
+  --subtle: #6e737b;
+  --line: rgba(43, 45, 51, 0.08);
+  --line-light: rgba(17, 24, 39, 0.04);
+  --yellow: #ffdd2d;
+  --success: #109c5b;
+  --danger: #d64545;
+  --blue: #2f6df6;
+  --shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
+
+  --auth-surface: #fbfbfc;
+  --text-button: #1f2125;
+  --surface-soft: #f7f8fa;
+  --surface-alt: #f2f4f7;
+  --surface-pill: #f0f1f3;
+  --text-muted-dark: #50555d;
+  --danger-bg: #fff4f4;
+  --success-bg: #e6f9ef;
+  --surface-input: #eceff3;
+  --surface-card: #f1f3f6;
+  --panel-emphasis: #fff9dc;
+  --danger-hover: #a82e2e;
+  --warning: #b8860b;
+  --warning-bg: #fff9e6;
+  --blue-bg: #e8f0fe;
+  --surface-secondary: #eef0f3;
+  --overview-light: #f3f5f8;
+  --overview-dark: #33363d;
+  --flow-step-bg: #2f3136;
+  --surface-cream: #f6f4ee;
+  --score-highlight: #faf0a5;
+  --score-muted: #2f3238;
+  --overview-dark-end: #26292f;
+}
+
+[data-theme="dark"] {
+  --bg: #141420;
+  --panel: #1e1e30;
+}

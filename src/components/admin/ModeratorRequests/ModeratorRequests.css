@@ -1,0 +1,148 @@
+.moderator-panel {
+  max-width: 800px;
+  width: 100%;
+  margin: 24px auto 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.moderator-panel > .subcopy {
+  font-size: 17px;
+}
+
+.moderator-requests-error {
+  margin: 0 0 16px;
+  color: var(--danger);
+}
+
+.moderator-requests-list {
+  display: grid;
+  gap: 14px;
+}
+
+.moderator-request-item {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+}
+
+.moderator-request-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.moderator-request-head h4 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.moderator-request-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.moderator-status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.moderator-status-pill.pending {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.moderator-status-pill.approved {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.moderator-status-pill.rejected {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.moderator-request-actions .action-btn.cancel {
+  background: var(--danger);
+  color: var(--panel);
+}
+
+.moderator-request-actions .action-btn.cancel:hover {
+  background: var(--danger-hover);
+  color: var(--panel);
+}
+
+@media (max-width: 640px) {
+  .moderator-panel {
+    margin-top: 16px;
+  }
+
+  .moderator-request-item {
+    padding: 14px;
+    border-radius: 18px;
+    gap: 12px;
+  }
+
+  .moderator-request-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .moderator-request-head h4 {
+    font-size: 18px;
+  }
+
+  .moderator-request-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .moderator-request-actions .action-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .moderator-panel {
+    margin-top: 16px;
+  }
+
+  .moderator-request-item {
+    padding: 14px;
+    border-radius: 18px;
+    gap: 12px;
+  }
+
+  .moderator-request-head h4 {
+    font-size: 17px;
+  }
+
+  .moderator-status-pill {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .moderator-request-actions {
+    width: 100%;
+  }
+
+  .moderator-request-actions .action-btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+  }
+}

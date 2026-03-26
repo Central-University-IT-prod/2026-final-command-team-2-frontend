@@ -1,0 +1,27 @@
+.event-list {
+  display: grid;
+  gap: 14px;
+}
+
+.event-item {
+  border-radius: 22px;
+  padding: 18px;
+  background: var(--panel-muted);
+  border: 1px solid rgba(17, 24, 39, 0.04);
+}
+
+.event-item.warning {
+  border-color: rgba(214, 69, 69, 0.22);
+  background: var(--danger-bg);
+}
+
+@media (max-width: 640px) {
+  .event-list {
+    gap: 10px;
+  }
+
+  .event-item {
+    padding: 14px;
+    border-radius: 18px;
+  }
+}

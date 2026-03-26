@@ -1,0 +1,147 @@
+.audit-list,
+.mini-log {
+  display: grid;
+  gap: 14px;
+}
+
+.audit-item {
+  border-radius: 22px;
+  padding: 18px;
+  background: var(--panel-muted);
+  border: 1px solid var(--line-light);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.audit-item .subcopy {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.audit-item .tiny {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.audit-list > .subcopy {
+  font-size: 16px;
+}
+
+.audit-filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.audit-filter-select {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  font-size: 14px;
+  color: var(--text-button);
+  cursor: pointer;
+}
+
+.audit-filter-select:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.audit-total {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.audit-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid rgba(197, 55, 55, 0.15);
+}
+
+.audit-action-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.audit-action-pill.create {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.audit-action-pill.update {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+
+.audit-action-pill.delete {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.audit-action-pill.selection {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.audit-entity-id {
+  font-family: monospace;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.mini-log-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-log-row:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .audit-item {
+    padding: 14px;
+    border-radius: 18px;
+    font-size: 15px;
+  }
+
+  .audit-item .subcopy {
+    font-size: 15px;
+  }
+
+  .audit-item .tiny {
+    font-size: 14px;
+  }
+
+  .audit-filter-select {
+    width: 100%;
+  }
+
+  .audit-detail-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .mini-log-row {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+  }
+}

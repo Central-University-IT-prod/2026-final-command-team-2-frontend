@@ -1,0 +1,44 @@
+.location-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  min-width: 320px;
+  max-width: 480px;
+  animation: location-toast-in 0.35s ease-out;
+}
+
+.location-toast.dismissing {
+  animation: location-toast-out 0.35s ease-in forwards;
+}
+
+@keyframes location-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes location-toast-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .location-toast {
+    min-width: auto;
+    max-width: calc(100vw - 32px);
+    width: calc(100vw - 32px);
+  }
+}

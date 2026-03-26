@@ -1,0 +1,76 @@
+stages:
+  - test
+  - deploy
+variables:
+  APP_DIR: "/home/ubuntu/frontend"
+test:
+  stage: test
+  image: node:20-alpine
+  variables:
+    NPM_CONFIG_CACHE: ".npm"
+  cache:
+    key: frontend-npm
+    paths:
+      - .npm
+      - node_modules
+  before_script:
+    - npm ci
+  script:
+    - npm run build
+    - |
+      if grep -q '"test"' package.json 2>/dev/null; then
+        npm run test
+      else
+        echo "No test script in package.json, skipping"
+      fi
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+  only:
+    - master
+    - experiment
+    - experiment-fix
+deploy_prod:
+  stage: deploy
+  image: alpine:latest
+  only:
+    - master
+  variables:
+    DEPLOY_HOST: "178.154.217.140"
+  before_script:
+    - apk add --no-cache openssh rsync
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H ${DEPLOY_HOST} >> ~/.ssh/known_hosts 2>/dev/null || true
+    - |
+      if [ -z "$PROD_SSH_PRIVATE_KEY" ]; then
+        echo "ERROR: PROD_SSH_PRIVATE_KEY is not set in CI/CD variables (Settings -> CI/CD -> Variables)"
+        exit 1
+      fi
+    - echo "$PROD_SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+  script:
+    - rsync -az --delete -e "ssh -o StrictHostKeyChecking=no" ./ ubuntu@${DEPLOY_HOST}:${APP_DIR}
+    - ssh -o StrictHostKeyChecking=no ubuntu@${DEPLOY_HOST} "cd ${APP_DIR} && sudo docker compose --profile prod up -d --build"
+deploy_test:
+  stage: deploy
+  image: alpine:latest
+  only:
+    - experiment
+    - experiment-fix
+  variables:
+    DEPLOY_HOST: "178.154.218.85"
+  before_script:
+    - apk add --no-cache openssh rsync
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H ${DEPLOY_HOST} >> ~/.ssh/known_hosts 2>/dev/null || true
+    - |
+      if [ -z "$TEST_SSH_PRIVATE_KEY" ]; then
+        echo "ERROR: TEST_SSH_PRIVATE_KEY is not set in CI/CD variables (Settings -> CI/CD -> Variables)"
+        exit 1
+      fi
+    - echo "$TEST_SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+  script:
+    - rsync -az --delete -e "ssh -o StrictHostKeyChecking=no" ./ ubuntu@${DEPLOY_HOST}:${APP_DIR}
+    - ssh -o StrictHostKeyChecking=no ubuntu@${DEPLOY_HOST} "cd ${APP_DIR} && sudo docker compose --profile prod up -d --build"

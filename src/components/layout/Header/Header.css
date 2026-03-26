@@ -1,0 +1,236 @@
+/* Header.css - Общий компонент header */
+
+.header {
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 26px;
+  background: var(--panel);
+  border: 1px solid var(--line-light);
+  box-shadow: var(--shadow);
+  border-radius: 24px;
+  max-width: min(1180px, calc(100vw - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Группа элементов справа для админки */
+.header-admin-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Логотип (бренд) */
+.header-brand {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.header-brand img {
+  height: 30px;
+  width: auto;
+}
+
+/* Центральная часть */
+.header-center {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  margin-left: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Навигация (для лендинга) */
+.header-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-nav a:hover {
+  color: var(--blue);
+}
+
+/* Текст режима (для admin/user) */
+.header-mode {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Правая часть */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Ссылка справа */
+.header-link {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Кнопка "На главную" */
+.header-button {
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: var(--yellow);
+  color: var(--text-button);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.header-button:hover {
+  opacity: 0.9;
+  text-decoration: none !important;
+}
+
+.header-button:focus,
+.header-button:active,
+.header-button:visited {
+  text-decoration: none !important;
+}
+
+/* Ghost вариант кнопки */
+.header-button--ghost {
+  background: var(--yellow);
+  color: var(--text-button);
+}
+
+/* Кнопка выхода (красная) */
+.header-button--logout {
+  background: #e53935;
+  color: #fff;
+}
+
+.header-button--logout:hover {
+  background: #c62828;
+}
+
+/* Пилюлька T-Bank Cashback */
+.header-pill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--surface-pill);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted-dark);
+}
+
+@media (max-width: 900px) {
+  .header {
+    padding: 14px 20px;
+    gap: 14px;
+    border-radius: 20px;
+  }
+
+  .header-center {
+    gap: 16px;
+    margin-left: 12px;
+  }
+
+  .header-nav {
+    gap: 16px;
+  }
+
+  .header-nav a {
+    font-size: 14px;
+  }
+
+  .header-button {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    top: 10px;
+    padding: 12px 16px;
+    gap: 10px;
+    border-radius: 18px;
+    flex-wrap: nowrap;
+  }
+
+  .header-brand img {
+    height: 26px;
+  }
+
+  .header-center {
+    gap: 12px;
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .header-nav {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-nav a {
+    font-size: 13px;
+  }
+
+  .header-mode {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-nav a[href^="#"] {
+    display: none;
+  }
+
+  .header-nav a[href="/tword"] {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .header-right {
+    gap: 8px;
+  }
+
+  .header-admin-right {
+    gap: 8px;
+  }
+
+  .header-button {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 14px;
+  }
+
+  .header-pill {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .header-link {
+    font-size: 13px;
+  }
+}

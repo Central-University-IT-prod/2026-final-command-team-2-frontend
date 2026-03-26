@@ -1,0 +1,14 @@
+.admin-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  min-width: 320px;
+  max-width: 480px;
+  animation: location-toast-in 0.35s ease-out;
+}
+
+.admin-toast.dismissing {
+  animation: location-toast-out 0.35s ease-in forwards;
+}

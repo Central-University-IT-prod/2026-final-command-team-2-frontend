@@ -1,0 +1,11 @@
+.signal-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+@media (max-width: 640px) {
+  .signal-card strong {
+    font-size: 18px;
+  }
+}

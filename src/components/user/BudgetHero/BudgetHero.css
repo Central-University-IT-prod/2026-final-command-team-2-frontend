@@ -1,0 +1,77 @@
+.hero-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.hero-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .hero-title-row {
+    flex-direction: column;
+  }
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--score-highlight);
+  border: 1px solid rgba(255, 221, 45, 0.46);
+}
+
+.score-card.muted {
+  background: var(--score-muted);
+  color: var(--panel);
+}
+
+.score-card span,
+.inline-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--subtle);
+}
+
+.score-card.muted span,
+.score-card.muted small {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.score-card strong {
+  font-size: 34px;
+  line-height: 1.05;
+}
+
+@media (max-width: 640px) {
+  .hero-title-row {
+    gap: 16px;
+  }
+
+  .score-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .score-card strong {
+    font-size: 26px;
+  }
+
+  .score-card span,
+  .inline-note {
+    font-size: 12px;
+  }
+}

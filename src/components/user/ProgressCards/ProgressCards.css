@@ -1,0 +1,124 @@
+.progress-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.progress-category-card {
+  display: grid;
+  gap: 16px;
+  min-height: 220px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 26px;
+  background: #f4f6fa;
+  border: 1px solid rgba(17, 24, 39, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.progress-category-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.progress-category-head h4 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.05;
+  color: #20242c;
+}
+
+.progress-category-copy {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.progress-category-head .subcopy {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #667085;
+}
+
+.progress-category-rate {
+  display: grid;
+  align-content: center;
+  flex: 0 0 104px;
+  min-height: 104px;
+  padding: 14px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffeb85 0%, #ffe04d 50%, #ffd52e 100%);
+  text-align: center;
+}
+
+.progress-category-rate strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 36px;
+  line-height: 0.95;
+  color: #1d2430;
+}
+
+.progress-forecast-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px;
+  border-radius: 22px;
+  background: #ffffff;
+}
+
+.progress-forecast-panel .meta {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.progress-forecast-bar {
+  position: relative;
+  overflow: hidden;
+  height: 12px;
+  border-radius: 999px;
+  background: #e6ebf3;
+}
+
+.progress-forecast-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0f66ff 0%, #72afff 100%);
+}
+
+.progress-forecast-foot {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .progress-category-card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .progress-category-head {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .progress-category-rate {
+    min-height: 92px;
+    flex: 0 0 92px;
+  }
+
+  .progress-category-head h4 {
+    font-size: 20px;
+  }
+
+  .progress-category-head .subcopy {
+    font-size: 13px;
+  }
+}

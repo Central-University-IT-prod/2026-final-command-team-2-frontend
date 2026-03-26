@@ -1,0 +1,3064 @@
+{
+  "paths": {
+    "/health": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/HealthLivenessResponse"
+            },
+            "description": "Сервис запущен"
+          }
+        },
+        "parameters": [],
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health",
+        "description": "Проверка, что сервис жив. Всегда 200 при рабочем приложении.",
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategoryListResponse"
+            },
+            "description": "Список категорий получен"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "required": false,
+            "description": "Смещение для пагинации. Опционально, по умолчанию 0.",
+            "default": 0
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "required": false,
+            "description": "Максимальное количество элементов в ответе. Опционально, по умолчанию 10.",
+            "default": 10
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "description": "Статус категорий для вывода. Возможные значения: running — только запущенные, paused — на паузе, archived — в архиве, all — все статусы. По умолчанию running.",
+            "default": "running",
+            "enum": [
+              "running",
+              "paused",
+              "archived",
+              "all"
+            ]
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Список категорий кэшбэка",
+        "description": "Возвращает список категорий для админки. Используется для просмотра всех настроенных категорий вместе с бюджетом и диапазоном ставок. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      },
+      "post": {
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/definitions/CategoryDetail"
+            },
+            "description": "Категория создана"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/CategoryCreate"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Создать категорию кэшбэка",
+        "description": "Создаёт новую категорию с бюджетом и диапазоном кэшбэка (rate_min, rate_max в %). Правило (rule_id) привязывается отдельно. Требуется JWT админа. **Обязательные** поля: name, subtitle, budget_amount, rate_min, rate_max.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/{category_id}": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategoryDetail"
+            },
+            "description": "Категория получена"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID). Обязательный параметр пути."
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Получить категорию кэшбэка",
+        "description": "Возвращает одну категорию целиком: метаданные, бюджет, диапазон ставок, аудиторию, правило и историю изменений. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      },
+      "patch": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategoryDetail"
+            },
+            "description": "Категория обновлена"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID). Обязательный параметр пути."
+          },
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/CategoryUpdate"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Изменить категорию кэшбэка",
+        "description": "Частично обновляет категорию. Можно менять название, подзаголовок, URL иконки, бюджет, диапазон кэшбэка (rate_min, rate_max) и status. Правила через POST/PATCH/DELETE .../categories/{id}/rule. Требуется JWT админа. Все поля **опциональны**.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/{category_id}/rule": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/RuleDetail"
+            },
+            "description": "Правило получено"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID)."
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Получить правило категории",
+        "description": "Возвращает правило отбора (возраст, пол, заработок), привязанное к категории. Требуется JWT админа. 404, если у категории нет правила.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      },
+      "post": {
+        "responses": {
+          "201": {
+            "schema": {
+              "$ref": "#/definitions/RuleDetail"
+            },
+            "description": "Правило создано и привязано к категории"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID). К этой категории будет привязано созданное правило."
+          },
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/RuleCreate"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Создать правило и привязать к категории",
+        "description": "Создаёт правило отбора (возраст мин/макс, пол, заработок) и привязывает его к указанной категории. Требуется JWT админа. Категория должна существовать. Все поля тела **опциональны** (rule_id при отсутствии сгенерируется; min_age, max_age, gender, income можно не передавать).",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      },
+      "patch": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/RuleDetail"
+            },
+            "description": "Правило обновлено"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID)."
+          },
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/RuleUpdate"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Изменить правило категории",
+        "description": "Частично обновляет правило отбора, привязанное к категории. Требуется JWT админа. Все поля тела опциональны.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      },
+      "delete": {
+        "responses": {
+          "204": {
+            "description": "Правило удалено"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID)."
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Удалить правило категории",
+        "description": "Отвязывает и удаляет правило отбора у категории. Требуется JWT админа. 404, если у категории нет правила.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/{category_id}/run": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategoryDetail"
+            },
+            "description": "Статус категории изменён на running"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID). Обязательный параметр пути."
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Запустить категорию кэшбэка",
+        "description": "Переводит категорию в статус running (запущена) и включает её в расчёты и выдачу клиенту. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/{category_id}/pause": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategoryDetail"
+            },
+            "description": "Статус категории изменён на paused"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID). Обязательный параметр пути."
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Поставить категорию на паузу",
+        "description": "Переводит категорию в статус paused категория скрывается из клиентских расчётов, но остаётся в системе. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/{category_id}/archive": {
+      "delete": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategoryDetail"
+            },
+            "description": "Статус категории изменён на archived"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID). Обязательный параметр пути."
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Отправить категорию в архив",
+        "description": "Переводит категорию в статус archived мягкое удаление. Категория не участвует в расчётах и не отображается клиенту, но остаётся в админке. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/{category_id}/audit": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/AuditListResponse"
+            },
+            "description": "Журнал аудита получен"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор категории (UUID), для которой нужен журнал аудита."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "required": false,
+            "description": "Максимальное количество событий в ответе. Опционально, по умолчанию 50.",
+            "default": 50
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Журнал аудита по категории",
+        "description": "Возвращает список событий аудита по изменениям конкретной категории. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/categories/settings": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategorySelectionSettingsResponse"
+            },
+            "description": "Текущие настройки"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Получить настройки выбора категорий",
+        "description": "Возвращает текущие глобальные настройки выбора категорий: all_categories и max_selection_count. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CategorySelectionSettingsResponse"
+            },
+            "description": "Настройки обновлены"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/CategorySelectionSettings"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Обновить настройки выбора категорий",
+        "description": "Позволяет обычному администратору менять глобальные настройки выбора категорий: флаг all_categories и лимит max_selection_count. Требуется JWT админа.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/users/{user_id}/auth": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/UserAuthResponse"
+            },
+            "description": "Пользователь авторизован, токен выдан"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "type": "integer",
+            "format": "int64",
+            "required": true,
+            "description": "ID пользователя (BIGINT). Обязательный параметр пути."
+          }
+        ],
+        "tags": [
+          "Users"
+        ],
+        "summary": "Авторизовать пользователя и выдать JWT-токен",
+        "description": "По переданному user_id (BIGINT) авторизует пользователя и возвращает JWT-токен для клиентских запросов (offers/run, client/selection) в заголовке Authorization: Bearer \u003Ctoken\u003E. Если пользователь не найден, возвращает 404 NOT_FOUND.",
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/register": {
+      "post": {
+        "responses": {
+          "201": {
+            "description": "Заявка создана"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/AdminRegister"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Регистрация обычного админа (заявка)",
+        "description": "Создаёт обычного админа с approved = false, которого потом должен одобрить главный админ. В теле запроса: **обязательные** login, password.",
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/login": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/AdminAuthResponse"
+            },
+            "description": "Успешный вход"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/AdminLogin"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Логин админа",
+        "description": "Проверяет логин/пароль. Если admin не approved 403. В теле запроса: **обязательные** login, password.",
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/pending": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/PendingAdminsResponse"
+            },
+            "description": "Список заявок"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Список заявок на админа",
+        "description": "Возвращает список админов с approved = false (только для супер-админа).",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/approve": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/AdminAuthResponse"
+            },
+            "description": "Админ одобрен"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/AdminApprove"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Одобрить обычного админа",
+        "description": "Супер-админ по Bearer-токену одобряет admin_id (ставит approved = true). Доступно только с токеном главного админа. В теле: **обязательное** admin_id.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/decline": {
+      "post": {
+        "responses": {
+          "204": {
+            "description": "Заявка отклонена, админ удалён"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/AdminApprove"
+            }
+          }
+        ],
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Отклонить заявку обычного админа",
+        "description": "Супер-админ по Bearer-токену отклоняет заявку admin_id (удаляет не одобренного обычного админа). Доступно только с токеном главного админа. В теле: **обязательное** admin_id.",
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/offers/run": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CalculateResponse"
+            },
+            "description": "Список категорий рассчитан"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [],
+        "tags": [
+          "Offers"
+        ],
+        "summary": "Запуск офферов (расчёт категорий для клиента)",
+        "description": "POST /api/v1/offers/run. Возвращает категории/выборы для текущего авторизованного пользователя. user_id берётся из JWT-токена пользователя (заголовок Authorization: Bearer \u003Ctoken\u003E, полученный через GET /api/v1/users/{user_id}/auth). Тело запроса пустое.",
+        "security": [
+          {
+            "userBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/client/selection": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/SelectionSubmitResponse"
+            },
+            "description": "Выбор сохранён"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/SelectionSubmitBody"
+            }
+          }
+        ],
+        "tags": [
+          "Client"
+        ],
+        "summary": "Сохранить выбор ровно из N категорий",
+        "description": "Сохраняет выбор категорий для текущего авторизованного пользователя. user_id берётся из JWT-токена пользователя (заголовок Authorization: Bearer \u003Ctoken\u003E, полученный через GET /api/v1/users/{user_id}/auth). В теле передаётся ровно N category_ids (UUID), где N задаётся в настройках; в selections создаётся N строк. **Обязательные** поля тела: category_ids (массив ровно из N UUID).",
+        "security": [
+          {
+            "userBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/wordly/start": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WordlyStartResponse"
+            },
+            "description": "Игра создана"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [],
+        "tags": [
+          "T-Word"
+        ],
+        "summary": "Начать новую игру T-Word",
+        "description": "Создаёт новую игру наподобие Wordle и возвращает идентификатор игры, длину слова и количество попыток.",
+        "security": [
+          {
+            "userBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/wordly/guess": {
+      "post": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WordlyGuessResponse"
+            },
+            "description": "Результат попытки"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "body",
+            "required": false,
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/WordlyGuessRequest"
+            }
+          }
+        ],
+        "tags": [
+          "T-Word"
+        ],
+        "summary": "Сделать попытку в игре T-Word",
+        "description": "Принимает угадываемое слово и возвращает результат по каждой букве: correct (на своём месте), present (есть в слове, но в другой позиции), absent (буквы нет в слове).",
+        "security": [
+          {
+            "userBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    },
+    "/api/v1/wordly/state": {
+      "get": {
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WordlyStateResponse"
+            },
+            "description": "Состояние игры"
+          },
+          "404": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не найдено"
+          },
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Некорректный запрос"
+          },
+          "401": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Не авторизован"
+          },
+          "403": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Нет прав"
+          },
+          "409": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Конфликт (дубликат и т.п.)"
+          },
+          "422": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Ошибка валидации"
+          },
+          "500": {
+            "schema": {
+              "$ref": "#/definitions/HttpError"
+            },
+            "description": "Внутренняя ошибка сервера"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "game_id",
+            "type": "string",
+            "required": true,
+            "description": "Идентификатор игры, полученный из /api/v1/wordly/start."
+          }
+        ],
+        "tags": [
+          "T-Word"
+        ],
+        "summary": "Получить текущее состояние игры T-Word",
+        "description": "Возвращает статус игры, количество сделанных попыток и историю попыток.",
+        "security": [
+          {
+            "userBearer": []
+          }
+        ],
+        "produces": [
+          "application/json"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Cashback API",
+    "version": "v1",
+    "description": "API кэшбэка: админка категорий и правил отбора, расчёт офферов для клиента, подтверждение выбора категорий. Авторизация: JWT админа (adminBearer) или JWT пользователя (userBearer). Спецификация: /swagger.json."
+  },
+  "swagger": "2.0",
+  "definitions": {
+    "HealthLivenessResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Всегда 'ok' при рабочем процессе."
+        }
+      }
+    },
+    "CategoryRate": {
+      "type": "object",
+      "properties": {
+        "max": {
+          "type": "number",
+          "format": "float",
+          "description": "Максимальная ставка кэшбэка в процентах (0–100). Показывается пользователю как верхняя граница диапазона. Обязательное поле."
+        },
+        "min": {
+          "type": "number",
+          "format": "float",
+          "description": "Минимальная ставка кэшбэка в процентах (0–100). Показывается пользователю как нижняя граница диапазона. Обязательное поле."
+        }
+      },
+      "required": [
+        "max",
+        "min"
+      ]
+    },
+    "CategoryBudget": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "format": "float",
+          "description": "Бюджет на одного пользователя по категории за период (в рублях). Обязательное поле."
+        }
+      },
+      "required": [
+        "amount"
+      ]
+    },
+    "CategoryListItem": {
+      "type": "object",
+      "properties": {
+        "rate": {
+          "description": "Диапазон ставок кэшбэка: min и max в процентах для отображения пользователю.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CategoryRate"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "running",
+            "paused",
+            "archived"
+          ],
+          "description": "Статус категории в системе: running - активна и участвует в расчёте; paused - временно выключена; archived - в архиве (скрыта для клиентов). Обязательное поле."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Краткий подзаголовок/описание категории для карточки (до 500 символов). Обязательное поле."
+        },
+        "id": {
+          "type": "string",
+          "description": "UUID категории. Используется в path и в запросах выбора. Обязательное поле."
+        },
+        "avg_cashback_percent": {
+          "type": "number",
+          "format": "float",
+          "x-nullable": true,
+          "description": "Средний фактический кэшбэк в процентах на пользователя по этой категории среди тех, кто её выбрал. Считается как AVG(cashback * 100 / expected_spend) по таблице selections; null - ещё никто не выбирал категорию."
+        },
+        "name": {
+          "type": "string",
+          "description": "Название категории для отображения (до 500 символов). Обязательное поле."
+        },
+        "icon_url": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "URL иконки категории. Бэкенд хранит и возвращает готовую ссылку, а фронтенд сам решает, как её загружать."
+        },
+        "budget": {
+          "description": "Бюджет по категории: amount - сумма на одного пользователя за период (руб).",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CategoryBudget"
+            }
+          ]
+        }
+      },
+      "required": [
+        "budget",
+        "id",
+        "name",
+        "rate",
+        "status",
+        "subtitle"
+      ]
+    },
+    "CategoryListResponse": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Общее число категорий в системе; нужно для пагинации (например, «показано 10 из total»). Обязательное поле."
+        },
+        "items": {
+          "type": "array",
+          "description": "Массив категорий по текущей странице (с учётом offset/limit). Обязательное поле.",
+          "items": {
+            "$ref": "#/definitions/CategoryListItem"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ]
+    },
+    "FieldErrorItem": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "Имя поля в теле запроса, по которому ошибка валидации."
+        },
+        "issue": {
+          "type": "string",
+          "description": "Описание проблемы (например, «must be non-negative», «invalid UUID»). Показывать под полем."
+        },
+        "rejectedValue": {
+          "x-nullable": true,
+          "description": "Значение, которое отклонил сервер; может быть null. Полезно для отладки и подсказок."
+        }
+      }
+    },
+    "HttpError": {
+      "type": "object",
+      "properties": {
+        "details": {
+          "type": "object",
+          "x-nullable": true,
+          "description": "Дополнительные данные (объект); зависит от эндпоинта, может быть null."
+        },
+        "fieldErrors": {
+          "type": "array",
+          "x-nullable": true,
+          "description": "При 422 - список ошибок по полям (field, issue, rejectedValue). Показывать под соответствующими полями формы. Иначе null.",
+          "items": {
+            "$ref": "#/definitions/FieldErrorItem"
+          }
+        },
+        "code": {
+          "type": "string",
+          "description": "Строковый код ошибки: UNAUTHORIZED (401), FORBIDDEN (403), NOT_FOUND (404), VALIDATION_ERROR (422) и т.д. Использовать для ветвления логики на фронте."
+        },
+        "traceId": {
+          "type": "string",
+          "description": "Уникальный идентификатор запроса; передавать в поддержку при обращении по ошибке."
+        },
+        "message": {
+          "type": "string",
+          "description": "Краткое сообщение об ошибке для пользователя или логов."
+        },
+        "path": {
+          "type": "string",
+          "description": "URL path запроса, который вернул ошибку."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Время ответа в формате ISO 8601."
+        }
+      }
+    },
+    "CategoryCreate": {
+      "type": "object",
+      "properties": {
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Подзаголовок/краткое описание категории (1–500 символов). Обязательное поле."
+        },
+        "rate_max": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Максимальный кэшбек в процентах (0–100). Обязательное поле."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Название категории для отображения пользователю (1–500 символов). Обязательное поле."
+        },
+        "budget_amount": {
+          "type": "number",
+          "format": "float",
+          "description": "Бюджет на одного пользователя по категории за период, в рублях. Не может быть отрицательным. Обязательное поле."
+        },
+        "rate_min": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Минимальный кэшбек в процентах (0–100). Обязательное поле."
+        }
+      },
+      "required": [
+        "budget_amount",
+        "name",
+        "rate_max",
+        "rate_min",
+        "subtitle"
+      ]
+    },
+    "CategoryRule": {
+      "type": "object",
+      "properties": {
+        "gender": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female",
+            "other"
+          ],
+          "x-nullable": true,
+          "description": "Пол пользователя: male, female или other; null - ограничение не задано."
+        },
+        "rule_id": {
+          "type": "string",
+          "description": "UUID правила отбора. Связь категории с правилом (возраст, пол, доход). Обязательное поле."
+        },
+        "min_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Минимальный возраст пользователя в годах; null - ограничение не задано. Используется для отбора по правилу."
+        },
+        "income": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Доход пользователя (в рублях); null - ограничение не задано. Используется для отбора по правилу."
+        },
+        "max_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Максимальный возраст пользователя в годах; null - ограничение не задано. Используется для отбора по правилу."
+        }
+      },
+      "required": [
+        "rule_id"
+      ]
+    },
+    "CategoryHistoryItem": {
+      "type": "object",
+      "properties": {
+        "changed_by": {
+          "type": "string",
+          "description": "Идентификатор или логин того, кто внёс изменение (для аудита). Обязательное поле."
+        },
+        "old_value": {
+          "x-nullable": true,
+          "description": "Значение до изменения; может быть null для сложных типов. Опционально."
+        },
+        "changed_at": {
+          "type": "string",
+          "description": "Дата и время изменения в ISO 8601. Обязательное поле."
+        },
+        "field": {
+          "type": "string",
+          "description": "Имя поля, которое изменили (name, budget_amount и т.д.). Обязательное поле."
+        },
+        "new_value": {
+          "x-nullable": true,
+          "description": "Значение после изменения; может быть null для сложных типов. Опционально."
+        }
+      },
+      "required": [
+        "changed_at",
+        "changed_by",
+        "field"
+      ]
+    },
+    "CategoryDetail": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "x-nullable": true,
+          "description": "Правило отбора: rule_id, min_age, max_age, gender, income - условия показа категории пользователю. Может быть null, если для категории ещё не создано правило.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CategoryRule"
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "description": "История изменений категории (кто, когда, какое поле, старое/новое значение). Для аудита в админке. Обязательное поле.",
+          "items": {
+            "$ref": "#/definitions/CategoryHistoryItem"
+          }
+        },
+        "rate": {
+          "description": "Диапазон ставок кэшбэка: min, max в процентах.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CategoryRate"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "running",
+            "paused",
+            "archived"
+          ],
+          "description": "Текущий статус категории: running - запущена, paused - на паузе, archived - в архиве (аналог мягкого удаления). Обязательное поле."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Подзаголовок категории. Обязательное поле."
+        },
+        "id": {
+          "type": "string",
+          "description": "UUID категории. Обязательное поле."
+        },
+        "avg_cashback_percent": {
+          "type": "number",
+          "format": "float",
+          "x-nullable": true,
+          "description": "Средний фактический кэшбэк в процентах на пользователя по этой категории среди тех, кто её выбрал. Считается как AVG(cashback * 100 / expected_spend) по таблице selections; null - ещё никто не выбирал категорию."
+        },
+        "name": {
+          "type": "string",
+          "description": "Название категории. Обязательное поле."
+        },
+        "icon_url": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "URL иконки категории. Бэкенд хранит и возвращает готовую ссылку, а фронтенд сам решает, как её загружать."
+        },
+        "budget": {
+          "description": "Бюджет: amount - бюджет на одного пользователя за период (руб).",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CategoryBudget"
+            }
+          ]
+        }
+      },
+      "required": [
+        "budget",
+        "history",
+        "id",
+        "name",
+        "rate",
+        "status",
+        "subtitle"
+      ]
+    },
+    "RuleDetail": {
+      "type": "object",
+      "properties": {
+        "gender": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female",
+            "other"
+          ],
+          "x-nullable": true,
+          "description": "Пол: male, female или other; null - без ограничения."
+        },
+        "rule_id": {
+          "type": "string",
+          "description": "UUID правила. Возвращается в ответах GET/POST/PATCH .../categories/{id}/rule. Обязательное поле."
+        },
+        "min_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Минимальный возраст пользователя в годах; null - ограничение не задано."
+        },
+        "income": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Доход в рублях; null - без ограничения. Используется для отбора по правилу."
+        },
+        "max_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Максимальный возраст пользователя в годах; null - ограничение не задано."
+        }
+      },
+      "required": [
+        "rule_id"
+      ]
+    },
+    "RuleCreate": {
+      "type": "object",
+      "properties": {
+        "gender": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female",
+            "other"
+          ],
+          "x-nullable": true,
+          "description": "Пол: male, female или other; null - не задано. Опционально."
+        },
+        "rule_id": {
+          "type": "string",
+          "description": "UUID правила. Не передавайте - сервер сгенерирует. Нужен только если фронт задаёт свой ID. Опционально."
+        },
+        "min_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Минимальный возраст в годах; null - ограничение не задано. Используется при привязке правила к категории."
+        },
+        "income": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Доход в рублях; null - не задано. Опционально."
+        },
+        "max_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Максимальный возраст в годах; null - не задано. Опционально."
+        }
+      }
+    },
+    "RuleUpdate": {
+      "type": "object",
+      "properties": {
+        "income": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Новый доход (руб); null - снять ограничение. Опционально."
+        },
+        "min_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Новый минимальный возраст (годы); null - снять ограничение. Опционально."
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female",
+            "other"
+          ],
+          "x-nullable": true,
+          "description": "Пол: male, female или other; null - снять ограничение. Опционально."
+        },
+        "max_age": {
+          "type": "integer",
+          "format": "int32",
+          "x-nullable": true,
+          "description": "Новый максимальный возраст (годы); null - снять ограничение. Опционально."
+        }
+      }
+    },
+    "CategoryUpdate": {
+      "type": "object",
+      "properties": {
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Новый подзаголовок категории (1–500 символов). Опционально."
+        },
+        "rate_max": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Новый максимальный кэшбек в процентах (0–100). Опционально."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Новое название категории (1–500 символов). Опционально."
+        },
+        "icon_url": {
+          "type": "string",
+          "x-nullable": true,
+          "maxLength": 500,
+          "description": "Новый URL иконки категории. Опционально."
+        },
+        "budget_amount": {
+          "type": "number",
+          "format": "float",
+          "description": "Новый бюджет на одного пользователя за период (руб). Не может быть отрицательным. Опционально."
+        },
+        "rate_min": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Новый минимальный кэшбек в процентах (0–100). Опционально."
+        }
+      }
+    },
+    "AuditEvent": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "ID сущности (1–64 символа). Обязательное поле."
+        },
+        "details": {
+          "type": "object",
+          "default": null,
+          "x-nullable": true,
+          "description": "Дополнительные данные события (например, изменённые поля). Опционально."
+        },
+        "id": {
+          "type": "string",
+          "description": "Уникальный идентификатор события аудита. Обязательное поле."
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "description": "Кто выполнил действие (1–255 символов): логин или ID. Обязательное поле."
+        },
+        "entity_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Тип сущности (1–50 символов): category, rule, admin, client. Обязательное поле."
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Тип действия (1–50 символов): create, update, delete, selection. Обязательное поле."
+        },
+        "created_at": {
+          "type": "string",
+          "description": "Дата и время события в ISO 8601. Обязательное поле."
+        }
+      },
+      "required": [
+        "action",
+        "actor",
+        "created_at",
+        "entity_id",
+        "entity_type",
+        "id"
+      ]
+    },
+    "AuditListResponse": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Общее количество событий (для пагинации). Обязательное поле."
+        },
+        "items": {
+          "type": "array",
+          "description": "Список событий аудита по текущей странице. Обязательное поле.",
+          "items": {
+            "$ref": "#/definitions/AuditEvent"
+          }
+        }
+      },
+      "required": [
+        "items",
+        "total"
+      ]
+    },
+    "CategorySelectionSettingsResponse": {
+      "type": "object",
+      "properties": {
+        "max_selection_count": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Текущий лимит выбора категорий (например, 5). Фронт должен отправлять ровно столько category_ids. Обязательное поле."
+        },
+        "all_categories": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Текущее значение: 0 - ограниченный выбор, 1 - все категории. Нужно для отображения правил выбора на фронте. Обязательное поле."
+        }
+      },
+      "required": [
+        "all_categories",
+        "max_selection_count"
+      ]
+    },
+    "CategorySelectionSettings": {
+      "type": "object",
+      "properties": {
+        "max_selection_count": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Сколько категорий пользователь может выбрать за один период (например, 5). Используется при валидации category_ids в POST выбора. Опционально."
+        },
+        "all_categories": {
+          "type": "integer",
+          "format": "int32",
+          "description": "0 - показывать пользователю только ограниченный набор категорий по max_selection_count; 1 - показывать все категории без ограничения по количеству выбора. Опционально."
+        }
+      }
+    },
+    "UserAuthResponse": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "BIGINT идентификатор пользователя, для которого выдан JWT-токен. Обязательное поле."
+        },
+        "token": {
+          "type": "string",
+          "description": "JWT-токен пользователя для авторизованных клиентских запросов. Передавать в заголовке Authorization: Bearer \u003Ctoken\u003E. Обязательное поле."
+        }
+      },
+      "required": [
+        "token",
+        "user_id"
+      ]
+    },
+    "AdminRegister": {
+      "type": "object",
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Логин нового администратора (4–20 символов). Уникальный. Обязательное поле."
+        },
+        "password": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Пароль администратора (4–20 символов). После регистрации нужно одобрение главным админом. Обязательное поле."
+        }
+      },
+      "required": [
+        "login",
+        "password"
+      ]
+    },
+    "AdminLogin": {
+      "type": "object",
+      "properties": {
+        "login": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Логин администратора (4–20 символов). Обязательное поле."
+        },
+        "password": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "description": "Пароль администратора (4–20 символов). Обязательное поле."
+        }
+      },
+      "required": [
+        "login",
+        "password"
+      ]
+    },
+    "AdminAuthResponse": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "JWT для запросов в админ-API. Передавать в заголовке Authorization: Bearer \u003Ctoken\u003E. Обязательное поле."
+        },
+        "main_admin": {
+          "type": "boolean",
+          "description": "true - главный/супер-админ (может одобрять других); false - обычный админ. Обязательное поле."
+        },
+        "admin_id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "ID администратора в системе. Обязательное поле."
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "true - админ одобрен и может работать; false - ожидает одобрения главным админом. Обязательное поле."
+        },
+        "login": {
+          "type": "string",
+          "description": "Логин администратора. Обязательное поле."
+        }
+      },
+      "required": [
+        "admin_id",
+        "approved",
+        "login",
+        "main_admin",
+        "token"
+      ]
+    },
+    "PendingAdminItem": {
+      "type": "object",
+      "properties": {
+        "admin_id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "ID заявки на роль админа; передавать в approve для одобрения."
+        },
+        "login": {
+          "type": "string",
+          "description": "Логин заявителя (для отображения в списке заявок)."
+        }
+      },
+      "required": [
+        "admin_id",
+        "login"
+      ]
+    },
+    "PendingAdminsResponse": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "Список заявок на администратора, ещё не одобренных главным админом (approved = false).",
+          "items": {
+            "$ref": "#/definitions/PendingAdminItem"
+          }
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "AdminApprove": {
+      "type": "object",
+      "properties": {
+        "admin_id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "ID заявки администратора (из списка pending), которого одобряет главный админ. В заголовке нужен Bearer-токен супер-админа. Обязательное поле."
+        }
+      },
+      "required": [
+        "admin_id"
+      ]
+    },
+    "CalculateCategoryItem": {
+      "type": "object",
+      "properties": {
+        "expected_benefit_amount": {
+          "type": "number",
+          "format": "float",
+          "x-nullable": true,
+          "description": "Ожидаемая сумма выгоды в рублях по этой категории за период. null - категория ещё не выбрана или выгода не рассчитана. Показывать пользователю как «до X ₽»."
+        },
+        "rate": {
+          "description": "Диапазон ставок кэшбэка (min, max в %).",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CategoryRate"
+            }
+          ]
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Подзаголовок категории для карточки. Обязательное поле."
+        },
+        "availability_status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "budget_limited",
+            "unavailable"
+          ],
+          "x-nullable": true,
+          "description": "Код доступности: available - можно выбрать, budget_limited - лимит бюджета исчерпан, unavailable - недоступно."
+        },
+        "name": {
+          "type": "string",
+          "description": "Название категории для отображения. Обязательное поле."
+        },
+        "availability_reason": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Человекочитаемое пояснение, почему категория недоступна или ограничена (например, «бюджет исчерпан»). Показывать под карточкой при status != available."
+        },
+        "selection_id": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "UUID сохранённого выбора по этой категории; null - пользователь ещё не выбрал эту категорию. Нужен для подтверждения выбора и отображения «уже выбрано»."
+        },
+        "icon_url": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "URL иконки категории."
+        },
+        "category_id": {
+          "type": "string",
+          "description": "UUID категории. Используется при отправке выбора (category_ids) и в эндпоинтах выбора. Обязательное поле."
+        }
+      },
+      "required": [
+        "category_id",
+        "name",
+        "rate",
+        "subtitle"
+      ]
+    },
+    "CalculateResponse": {
+      "type": "object",
+      "properties": {
+        "already_selected_categories": {
+          "type": "boolean",
+          "description": "true - данные взяты из кэша (уже выбранные пользователем категории из selections); false - категории рассчитаны заново."
+        },
+        "user_id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "BIGINT идентификатор пользователя, для которого выполнен расчёт. Совпадает с user_id из тела запроса. Обязательное поле."
+        },
+        "items": {
+          "type": "array",
+          "description": "Список категорий с расчётом выгоды и доступности для данного пользователя. Отображать как карточки выбора. Обязательное поле.",
+          "items": {
+            "$ref": "#/definitions/CalculateCategoryItem"
+          }
+        }
+      },
+      "required": [
+        "already_selected_categories",
+        "items",
+        "user_id"
+      ]
+    },
+    "SelectionSubmitBody": {
+      "type": "object",
+      "properties": {
+        "category_ids": {
+          "type": "array",
+          "description": "Массив UUID категорий, которые пользователь выбрал. Количество должно совпадать с max_selection_count из настроек (например, ровно 5). Обязательное поле. user_id берётся из JWT-токена пользователя, переданного в заголовке Authorization (токен получен через GET /api/v1/users/{user_id}/auth).",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "category_ids"
+      ]
+    },
+    "SelectionCacheItem": {
+      "type": "object",
+      "properties": {
+        "estimated_spend": {
+          "x-nullable": true,
+          "description": "Оценка трат."
+        },
+        "subtitle": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Подзаголовок категории."
+        },
+        "cashback": {
+          "x-nullable": true,
+          "description": "Процент кэшбэка."
+        },
+        "name": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Название категории."
+        },
+        "category_id": {
+          "type": "string",
+          "description": "UUID категории."
+        }
+      }
+    },
+    "SelectionSubmitResponse": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer",
+          "format": "int32",
+          "description": "BIGINT идентификатор пользователя, для которого сохранён выбор. Обязательное поле."
+        },
+        "category_ids": {
+          "type": "array",
+          "description": "Сохранённый список UUID выбранных категорий (только id, в том же порядке что в запросе).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "description": "Данные из кэша offers/run по выбранным категориям (category_id, cashback, estimated_spend, name, subtitle). Пусто, если кэша нет.",
+          "items": {
+            "$ref": "#/definitions/SelectionCacheItem"
+          }
+        }
+      },
+      "required": [
+        "category_ids",
+        "user_id"
+      ]
+    },
+    "WordlyStartResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Статус игры: in_progress, won или lost."
+        },
+        "game_id": {
+          "type": "string",
+          "description": "Идентификатор игры T-Word. Используется во всех последующих запросах для этой игры."
+        },
+        "attempts_made": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Сколько попыток уже сделано (изначально 0)."
+        },
+        "max_attempts": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Максимальное количество попыток в игре."
+        },
+        "word_length": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Длина загаданного слова (количество букв). Использовать для валидации длины попытки на фронте."
+        }
+      },
+      "required": [
+        "attempts_made",
+        "game_id",
+        "max_attempts",
+        "status",
+        "word_length"
+      ]
+    },
+    "WordlyGuessRequest": {
+      "type": "object",
+      "properties": {
+        "guess": {
+          "type": "string",
+          "description": "Слово, которое пытается угадать игрок. Должно быть той же длины, что и загаданное слово."
+        },
+        "game_id": {
+          "type": "string",
+          "description": "Идентификатор игры, полученный из ответа /wordly/start."
+        }
+      },
+      "required": [
+        "game_id",
+        "guess"
+      ]
+    },
+    "WordlyLetterFeedback": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "correct",
+            "present",
+            "absent"
+          ],
+          "description": "Результат по букве: correct - буква на своём месте, present - буква есть в слове, но в другой позиции, absent - буквы нет в слове."
+        },
+        "letter": {
+          "type": "string",
+          "description": "Буква из угадываемого слова (в нижнем регистре)."
+        }
+      },
+      "required": [
+        "letter",
+        "result"
+      ]
+    },
+    "WordlyGuessResponse": {
+      "type": "object",
+      "properties": {
+        "remaining_attempts": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Сколько попыток осталось после этой."
+        },
+        "target_word_revealed": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Секретное слово, раскрывается только если игра завершена поражением; иначе null."
+        },
+        "status": {
+          "type": "string",
+          "description": "Текущий статус игры: in_progress, won или lost."
+        },
+        "is_finished": {
+          "type": "boolean",
+          "description": "true, если игра завершена (победа или поражение)."
+        },
+        "game_id": {
+          "type": "string",
+          "description": "Идентификатор игры."
+        },
+        "attempt": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Номер попытки (начиная с 1)."
+        },
+        "is_win": {
+          "type": "boolean",
+          "description": "true, если игрок угадал слово на этой попытке."
+        },
+        "feedback": {
+          "type": "array",
+          "description": "Массив результатов по каждой букве угадываемого слова.",
+          "items": {
+            "$ref": "#/definitions/WordlyLetterFeedback"
+          }
+        },
+        "guess": {
+          "type": "string",
+          "description": "Попытка, нормализованная (в нижнем регистре)."
+        }
+      },
+      "required": [
+        "attempt",
+        "feedback",
+        "game_id",
+        "guess",
+        "is_finished",
+        "is_win",
+        "remaining_attempts",
+        "status"
+      ]
+    },
+    "WordlyStateAttempt": {
+      "type": "object",
+      "properties": {
+        "attempt": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Порядковый номер попытки (начиная с 1)."
+        },
+        "feedback": {
+          "type": "array",
+          "description": "Результат по буквам для этой попытки.",
+          "items": {
+            "$ref": "#/definitions/WordlyLetterFeedback"
+          }
+        },
+        "guess": {
+          "type": "string",
+          "description": "Слово, которое вводил игрок."
+        }
+      },
+      "required": [
+        "attempt",
+        "feedback",
+        "guess"
+      ]
+    },
+    "WordlyStateResponse": {
+      "type": "object",
+      "properties": {
+        "target_word_revealed": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "Секретное слово, если игра завершена поражением; иначе null."
+        },
+        "attempts": {
+          "type": "array",
+          "description": "История всех попыток в игре.",
+          "items": {
+            "$ref": "#/definitions/WordlyStateAttempt"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "Текущий статус игры: in_progress, won или lost."
+        },
+        "game_id": {
+          "type": "string",
+          "description": "Идентификатор игры."
+        },
+        "attempts_made": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Сколько попыток уже сделано."
+        },
+        "max_attempts": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Максимальное количество попыток."
+        },
+        "word_length": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Длина загаданного слова."
+        }
+      },
+      "required": [
+        "attempts",
+        "attempts_made",
+        "game_id",
+        "max_attempts",
+        "status",
+        "word_length"
+      ]
+    }
+  },
+  "securityDefinitions": {
+    "adminBearer": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "Authorization",
+      "description": "JWT токен админа (получить через POST /api/v1/admin/auth/login). В поле ниже введите токен можно с префиксом «Bearer » или без него."
+    },
+    "userBearer": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "Authorization",
+      "description": "JWT токен пользователя (получить через GET /api/v1/users/{user_id}/auth). В поле ниже введите токен можно с префиксом «Bearer » или без него."
+    }
+  }
+}
